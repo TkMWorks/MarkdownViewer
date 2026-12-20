@@ -17,22 +17,14 @@
   --mdv-quote: var(--accent, #d9a954);
   --mdv-focus: var(--primary, #6cb4e4);
   --mdv-code-bg: var(--code, #0f131a);
-  --mdv-t-kw: #a3267a; --mdv-t-str: #1a7a45; --mdv-t-num: #b45309; --mdv-t-com: #7a8494;
-  --mdv-t-fn: #1f5f8b; --mdv-t-attr: #7a4fb0; --mdv-t-add: #1a7a45; --mdv-t-del: #b3261e;
+  --mdv-code-ink: var(--code-ink, #d6dde8);
+  /* Code sits on the shared --code surface, which is dark in both modes: light-on-dark syntax colours. */
+  --mdv-t-kw: #e48bc7; --mdv-t-str: #7fd3a0; --mdv-t-num: #f0a35e; --mdv-t-com: #8a96a8;
+  --mdv-t-fn: #7cc0ee; --mdv-t-attr: #b9a0ee; --mdv-t-add: #7fd3a0; --mdv-t-del: #f08a82;
   color-scheme: light dark;
 }
 :root[data-mode="light"] { color-scheme: light; }
 :root[data-mode="dark"], :root[data-fallback] { color-scheme: dark; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-mode="light"]) {
-    --mdv-t-kw: #e48bc7; --mdv-t-str: #7fd3a0; --mdv-t-num: #f0a35e; --mdv-t-com: #7d8999;
-    --mdv-t-fn: #7cc0ee; --mdv-t-attr: #b9a0ee; --mdv-t-add: #7fd3a0; --mdv-t-del: #f08a82;
-  }
-}
-:root[data-mode="dark"], :root[data-fallback] {
-  --mdv-t-kw: #e48bc7; --mdv-t-str: #7fd3a0; --mdv-t-num: #f0a35e; --mdv-t-com: #7d8999;
-  --mdv-t-fn: #7cc0ee; --mdv-t-attr: #b9a0ee; --mdv-t-add: #7fd3a0; --mdv-t-del: #f08a82;
-}
 :root[data-fallback] .theme, :root[data-fallback] .day { display: none; }
 
 * { box-sizing: border-box; }
@@ -115,9 +107,9 @@ textarea#source:focus-visible { outline-offset: -2px; }
 .md blockquote { margin-left: 0; padding: .1rem 1rem; border-left: 4px solid var(--mdv-quote); color: var(--mdv-muted); background: var(--mdv-panel-2); border-radius: 0 6px 6px 0; }
 .md hr { border: 0; border-top: 1px solid var(--mdv-border); margin: 2rem 0; }
 .md img { max-width: 100%; height: auto; }
-.md code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--mdv-code-bg); padding: .12em .35em; border-radius: 4px; }
+.md code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--mdv-code-bg); color: var(--mdv-code-ink); padding: .12em .35em; border-radius: 4px; }
 .md pre { position: relative; background: var(--mdv-code-bg); border: 1px solid var(--mdv-border); border-radius: 8px; padding: .9rem 1rem; overflow: auto; }
-.md pre code { background: none; padding: 0; font-size: .85rem; line-height: 1.55; }
+.md pre code { background: none; color: var(--mdv-code-ink); padding: 0; font-size: .85rem; line-height: 1.55; }
 .copy { position: absolute; top: .4rem; right: .4rem; font-size: .75rem; padding: .15rem .55rem; background: var(--mdv-panel-2); border: 1px solid var(--mdv-border); border-radius: 6px; color: var(--mdv-muted); cursor: pointer; opacity: 0; transition: opacity .15s; }
 .md pre:hover .copy, .copy:focus-visible { opacity: 1; }
 .table-wrap { overflow-x: auto; }
