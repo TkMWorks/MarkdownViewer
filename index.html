@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Read and edit Markdown with a live preview. Light and dark themes. Everything stays in your browser.">
+  <title>Markdown Viewer · TkMWorks</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- Shared TkMWorks theme: served by the platform from /_tkm/, never stored in this repository -->
+  <link rel="stylesheet" href="/_tkm/css/styles.css">
+  <script src="/_tkm/js/theme-init.js"></script>
+  <script src="/mode-init.js"></script>
+</head>
+<body class="mdv">
+  <a class="skip" href="#preview">Skip to preview</a>
+  <div class="mdv-bar" role="banner">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="logo-bg"/><path d="M6 22V10l5 6 5-6v12M21 10v9m0 0l-3.5-3.5M21 19l3.5-3.5" class="logo-fg"/></svg>
+      <h1 class="mdv-title">Markdown Viewer</h1>
+    </div>
+    <div class="controls">
+      <span id="day" class="day" hidden></span>
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" data-view="split" aria-pressed="true">Split</button>
+        <button type="button" data-view="edit" aria-pressed="false">Edit</button>
+        <button type="button" data-view="preview" aria-pressed="false">Preview</button>
+      </div>
+      <button type="button" id="open" class="btn">Open file</button>
+      <input id="file" type="file" accept=".md,.markdown,.mdown,.txt,text/markdown,text/plain" hidden>
+      <button type="button" id="clear" class="btn ghost">Clear</button>
+      <label class="theme">
+        <span>Theme</span>
+        <select id="theme" aria-label="Light or dark">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div id="workspace" class="mdv-main" role="main" data-view="split">
+    <section class="pane editor" aria-label="Markdown source">
+      <label for="source" class="pane-title">Markdown</label>
+      <textarea id="source" spellcheck="false" autocomplete="off" placeholder="Type or paste Markdown here, or drop a .md file anywhere on the page."></textarea>
+    </section>
+    <section class="pane viewer" aria-label="Rendered preview">
+      <div class="pane-title">
+        <span>Preview</span>
+        <span id="stats" class="stats" aria-live="polite"></span>
+      </div>
+      <div class="scroll" id="scroll">
+        <nav id="toc" class="toc" aria-label="On this page" hidden></nav>
+        <article id="preview" class="md" tabindex="-1"></article>
+      </div>
+    </section>
+  </div>
+
+  <div id="drop" class="drop" hidden>Drop a Markdown file to open it</div>
+
+  <div class="mdv-foot" role="contentinfo">
+    <span>Runs in your browser. No file or text is sent anywhere.</span>
+    <a href="https://websites.tkmworks.co.in/">More from TkMWorks Websites</a>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
