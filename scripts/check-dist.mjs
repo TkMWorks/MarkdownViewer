@@ -28,7 +28,7 @@ for (const f of files) {
 }
 // The daily Odisha theme is private: it is served by the platform at /_tkm/, never shipped from here.
 if (!html.includes('href="/_tkm/css/styles.css"')) errors.push('index.html must load the shared theme from /_tkm/css/styles.css');
-if (!html.includes('src="/mode-init.js"')) errors.push('index.html must load /mode-init.js (dark fallback + saved mode)');
+if (!html.includes('src="/mode-init.js"')) errors.push('index.html must load /mode-init.js (dark fallback)');
 if (!html.includes('src="/_tkm/js/theme-init.js"')) errors.push('index.html must load the shared theme from /_tkm/js/theme-init.js');
 const LEAK = /data-day-theme|oklch\(|pattachitra|konark|similipal|chilika|mahanadi|sambalpuri|padma/i;
 const scan = (d) => (existsSync(d) ? walk(d) : []);

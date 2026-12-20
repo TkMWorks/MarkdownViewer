@@ -1,7 +1,7 @@
 import './styles.css';
 import sample from './sample.md?raw';
 import { renderMarkdown, type TocItem } from './render';
-import { applyMode, currentMode, dayThemeName, type Mode } from './theme';
+import { dayThemeName } from './theme';
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const el = document.getElementById(id);
@@ -14,7 +14,6 @@ const preview = $('preview');
 const toc = $('toc');
 const stats = $('stats');
 const workspace = $('workspace');
-const themeSelect = $<HTMLSelectElement>('theme');
 const fileInput = $<HTMLInputElement>('file');
 const drop = $('drop');
 const DRAFT = 'mdv-draft';
@@ -110,9 +109,7 @@ async function openFile(file: File): Promise<void> {
   preview.scrollIntoView({ block: 'start' });
 }
 
-// Light/Dark, on top of the platform's daily theme
-themeSelect.value = currentMode();
-themeSelect.addEventListener('change', () => applyMode(themeSelect.value as Mode));
+// Today's platform theme label (hidden when the shared theme is absent)
 const day = dayThemeName();
 if (day && !document.documentElement.hasAttribute('data-fallback')) {
   const el = $('day');

@@ -1,6 +1,6 @@
 # Welcome to Markdown Viewer
 
-Type on the left, read on the right. Pick **Light** or **Dark** at the top. Drop a `.md` file anywhere to open it.
+Type on the left, read on the right. The colours follow today's TkMWorks theme. Drop a `.md` file anywhere to open it.
 Nothing you write or open leaves your browser.
 
 ## What renders

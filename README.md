@@ -1,7 +1,7 @@
 # Markdown Viewer: deploy runbook
 
 **https://markdown-viewer.websites.tkmworks.co.in**: type, paste or drop a Markdown file and read it
-rendered, in a **Light** or **Dark** theme. A static, client-side app: nothing is uploaded. It ships
+rendered, in the daily TkMWorks theme. A static, client-side app: nothing is uploaded. It ships
 as one more app on the `tkmworks-websites` platform: whatever lands in `sites/markdown-viewer/` in
 the Prod bucket is live at that hostname, and listed on the portal within a minute.
 
@@ -25,8 +25,8 @@ markdown-viewer/                          # GitHub: TkMWorks/markdown-viewer
 
 - Live split view, plus **Edit** only and **Preview** only. Stacked on phones.
 - Wears the same **daily Odisha theme** as the portal (see below), with a "Today: …" label.
-- **Theme** select: Light or Dark, on top of the daily theme. The first visit follows the OS setting;
-  the choice is then remembered. `public/mode-init.js` applies it before first paint.
+- No Light/Dark switch: where the shared theme is present it follows the visitor's OS light/dark setting.
+  Code blocks and inline code use a soft tint of the theme's own colours, not the shared near-black code colour.
 - GitHub-flavoured Markdown: tables, task lists, strikethrough, fenced code with highlighting
   (bash, yaml, json, python, js/ts, sql, html/xml, css, diff, ini/toml, dockerfile, markdown).
 - "On this page" list for documents with three or more headings, word count and reading time,
@@ -46,7 +46,8 @@ serves portal files on every app host under `/_tkm/`:
 ```
 
 `src/styles.css` only maps this app's `--mdv-*` variables onto the shared tokens (`--bg`, `--surface`,
-`--surface-2`, `--ink`, `--muted`, `--line`, `--primary`, `--accent`, `--code`). A theme or palette
+`--surface-2`, `--ink`, `--muted`, `--line`, `--primary`, `--accent`). Code surfaces are derived from
+those (a soft tint of `--ink` over `--surface`); the shared `--code` colour is deliberately not used. A theme or palette
 change in CodeCommit reaches the app on the next page load, with no redeploy of this repository.
 `npm run check:dist` fails if the theme's names, `data-day-theme` or `oklch(` ever appear in this repo
 or the build, so a careless copy-paste can't reach the public org.
@@ -54,21 +55,10 @@ or the build, so a careless copy-paste can't reach the public org.
 What this protects, and what it doesn't: the repository, its history and any unreleased editions stay
 private. The stylesheet itself is public the moment any page loads it, as it is on tkmworks.co.in today.
 
-**One change is needed in the private `styles.css` (landing page, then `sync-theme.sh` into
-`tkmworks-websites`) before the Light/Dark select does anything.** Today the dark palette sits only in an
-`@media (prefers-color-scheme: dark)` block, so a manual choice can't override it. The app sets
-`data-mode="light"` or `data-mode="dark"` on `<html>`. In the dark block:
-
-1. change the selector `:root` to `:root:not([data-mode="light"])`, and
-2. add the same dark declarations once more under `:root[data-mode="dark"]`.
-
-Nothing else changes: with no `data-mode` set, every existing page behaves as before. Landing page,
-portal, TechBytes and the apps can adopt the same switch later.
-
 **Copies hosted elsewhere.** The public repository contains no Odisha theme, so anyone who builds and
-hosts it themselves gets the app's own default dark palette. `public/mode-init.js` checks, before first
-paint, whether the shared stylesheet defined its tokens; if not it sets `data-fallback` on `<html>`.
-Light mode is only available where the shared theme is.
+hosts it themselves gets the app's own default dark palette, whatever the visitor's OS setting.
+`public/mode-init.js` checks, before first paint, whether the shared stylesheet defined its tokens; if
+not it sets `data-fallback` on `<html>`, which forces the dark palette and hides the "Today" label.
 
 **Local work:** `npm start` and `npm run local` proxy `/_tkm/*` to `https://websites.tkmworks.co.in`,
 so you see the real theme without storing any of it here.
@@ -154,8 +144,8 @@ curl -sI $H/ | grep -iE 'strict-transport|x-content-type|x-frame'     # platform
 curl -s  https://websites.tkmworks.co.in/data/sites.json | grep -i markdown   # within a minute
 ```
 
-In a browser: switch the Theme, reload (it must stick), drop a `.md` file, and confirm the Console
-shows no CSP or network errors.
+In a browser: confirm the "Today: …" label shows, flip your OS between light and dark and check that
+code blocks stay readable in both, drop a `.md` file, and confirm the Console shows no CSP or network errors.
 
 ## Update, roll back
 
@@ -181,7 +171,7 @@ shows no CSP or network errors.
   token names, not the real file. On the first preview, look for global rules in the shared CSS that
   restyle `body`, headings, links or buttons here; fix them in `src/styles.css` (all scoped `.mdv-*`).
 - If the shared theme fails to load (for instance, a copy hosted outside TkMWorks), the app uses its own
-  default dark palette, hides the Light/Dark select and the "Today" label, and still works.
+  default dark palette (always, even on a light OS), hides the "Today" label, and still works.
 - Visitor counting (`visit.js`) isn't included; adding it needs `connect-src https://apps.tkmworks.co.in` in the CSP.
 - Actions are pinned by major version, not commit SHA.
 - No `LICENSE` file yet.

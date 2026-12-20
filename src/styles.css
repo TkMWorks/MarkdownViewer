@@ -1,10 +1,8 @@
-/* Colours come from the platform's shared theme (served at /_tkm/, source kept private),
-   so this app follows the same daily Odisha theme as the portal. The fallbacks only matter if
-   that stylesheet can't be loaded. Syntax colours below are this app's own. */
 /* Colours come from the platform's shared theme (served at /_tkm/, source kept private), so this
    app follows the same daily Odisha theme as the portal. Where that stylesheet is absent (a copy
-   hosted elsewhere) every var() falls back to the dark palette below, which is the default look;
-   the Light/Dark switch is hidden there. Syntax colours are this app's own. */
+   hosted elsewhere) every var() falls back to the dark palette below, which is the default look.
+   Code surfaces are a soft tint of the theme's own text colour over its surface colour (never the
+   shared near-black --code), so they sit inside whichever daily theme is showing. */
 :root {
   --mdv-bg: var(--bg, #12161d);
   --mdv-panel: var(--surface, #1a202a);
@@ -16,16 +14,25 @@
   --mdv-accent-text: var(--bg, #0c1a26);
   --mdv-quote: var(--accent, #d9a954);
   --mdv-focus: var(--primary, #6cb4e4);
-  --mdv-code-bg: var(--code, #0f131a);
-  --mdv-code-ink: var(--code-ink, #d6dde8);
-  /* Code sits on the shared --code surface, which is dark in both modes: light-on-dark syntax colours. */
-  --mdv-t-kw: #e48bc7; --mdv-t-str: #7fd3a0; --mdv-t-num: #f0a35e; --mdv-t-com: #8a96a8;
-  --mdv-t-fn: #7cc0ee; --mdv-t-attr: #b9a0ee; --mdv-t-add: #7fd3a0; --mdv-t-del: #f08a82;
+  --mdv-code-bg: color-mix(in srgb, var(--mdv-text) 8%, var(--mdv-panel));
+  --mdv-code-ink: var(--mdv-text);
+  /* syntax colours: this app's own, one set per scheme (the fallback is always dark) */
+  --mdv-t-kw: #a3267a; --mdv-t-str: #1a7a45; --mdv-t-num: #b45309; --mdv-t-com: #56606e;
+  --mdv-t-fn: #1f5f8b; --mdv-t-attr: #7a4fb0; --mdv-t-add: #1a7a45; --mdv-t-del: #b3261e;
   color-scheme: light dark;
 }
-:root[data-mode="light"] { color-scheme: light; }
-:root[data-mode="dark"], :root[data-fallback] { color-scheme: dark; }
-:root[data-fallback] .theme, :root[data-fallback] .day { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mdv-t-kw: #e48bc7; --mdv-t-str: #7fd3a0; --mdv-t-num: #f0a35e; --mdv-t-com: #9ca8ba;
+    --mdv-t-fn: #7cc0ee; --mdv-t-attr: #b9a0ee; --mdv-t-add: #7fd3a0; --mdv-t-del: #f08a82;
+  }
+}
+:root[data-fallback] {
+  color-scheme: dark;
+  --mdv-t-kw: #e48bc7; --mdv-t-str: #7fd3a0; --mdv-t-num: #f0a35e; --mdv-t-com: #9ca8ba;
+  --mdv-t-fn: #7cc0ee; --mdv-t-attr: #b9a0ee; --mdv-t-add: #7fd3a0; --mdv-t-del: #f08a82;
+}
+:root[data-fallback] .day { display: none; }
 
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -64,8 +71,6 @@ button, select { font: inherit; color: inherit; }
 .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
 .seg button:last-child { border-radius: 0 8px 8px 0; }
 .seg button[aria-pressed="true"] { background: var(--mdv-accent); color: var(--mdv-accent-text); border-color: var(--mdv-accent); position: relative; }
-.theme { display: inline-flex; align-items: center; gap: .4rem; color: var(--mdv-muted); font-size: .9rem; }
-.theme select { color: var(--mdv-text); padding-right: .4rem; }
 
 .mdv-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--mdv-border); }
 .mdv-main[data-view="edit"] { grid-template-columns: 1fr; }
