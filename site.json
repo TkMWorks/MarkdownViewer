@@ -1,7 +1,7 @@
 {
   "name": "Markdown Viewer",
   "description": "Read and edit Markdown with a live preview. Light and dark themes. Nothing leaves your browser.",
-  "repo": "https://github.com/TkMWorks/markdown-viewer",
+  "repo": "https://github.com/TkMWorks/MarkdownViewer",
   "tags": ["vite", "typescript", "markdown"],
   "visibility": "published",
   "order": 20
